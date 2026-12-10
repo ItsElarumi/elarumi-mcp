@@ -62,9 +62,10 @@ export function validateServerAddress(address: string): string {
     if (octets.some((octet) => octet < 0 || octet > 255)) {
       throw new Error("IPv4 address contains an invalid octet.");
     }
-    const [a, b] = octets;
+    const a = Number(octets[0] ?? -1);
+    const b = Number(octets[1] ?? -1);
     if (a === 0 || a === 10 || a === 127 || a === 169 && b === 254 ||
-        a === 172 && b !== undefined && b >= 16 && b <= 31 ||
+        a === 172 && b >= 16 && b <= 31 ||
         a === 192 && b === 168 || a >= 224) {
       throw new Error("Private, local, and reserved IPv4 addresses are not supported.");
     }

@@ -11,7 +11,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test",
+    "test": "npm run build && node --test",
     "start:stdio": "node dist/stdio.js",
     "start:http": "node dist/http.js"
   },
